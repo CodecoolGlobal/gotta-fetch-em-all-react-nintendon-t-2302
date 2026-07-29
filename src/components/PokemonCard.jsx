@@ -1,8 +1,17 @@
 function PokemonCard({ pokemon, onSelect}){
+    
+function handleClick() {
+    onSelect(pokemon);
+}
+
     return (
-        <div onClick={() => onSelect(location)}>
+        <button
+            className="pokemon-card"
+            onClick={handleClick}
+        >
             {pokemon.name}
-        </div>
+        </button>
     );
+ 
 }
 export default PokemonCard;
