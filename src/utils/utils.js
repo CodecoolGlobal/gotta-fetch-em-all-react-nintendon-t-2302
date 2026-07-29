@@ -21,3 +21,21 @@ export function getRandomEncounter(location, version){
     const randomIndex = Math.floor(Math.random() * possibleEncounters.length);
     return possibleEncounters[randomIndex].pokemon
 }
+
+export function doCombatStep(attacker, defender){
+    const attackStrength = Math.floor(Math.random() * 39 + 217)
+    const damage = Math.floor(((((2/5+2)*attacker.attack*60/defender.defense)/50)+2)*attackStrength/255);
+    return {...defender, currentHp: Math.max(0, defender.currentHp - damage)}
+}
+
+export function getBattleStats(pokemon) {
+    const stats = pokemon.stats.reduce((acc, { stat, base_stat }) => {
+        acc[stat.name] = base_stat;
+        return acc;
+    }, {});
+
+    return {
+        ...stats,
+        currentHp: stats.hp,
+    };
+}
