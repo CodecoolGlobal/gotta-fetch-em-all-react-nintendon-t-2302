@@ -51,12 +51,10 @@ function calculateMaxHP(level, baseStat){
 }
 
 export function getBattleStats(pokemon) {
-    console.log(pokemon.stats);
     const stats = pokemon.stats.reduce((acc, { stat, base_stat }) => {
         acc[stat.name] = stat.name === "hp" ? calculateMaxHP(pokemon.level, base_stat) : calculateStat(pokemon.level, base_stat);
         return acc;
     }, {});
-    console.log(stats)
     return {
         ...stats,
         currentHp: stats.hp,
