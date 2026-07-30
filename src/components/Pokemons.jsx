@@ -2,28 +2,22 @@ import { useEffect, useState } from "react";
 import { fetchToState } from "../utils/utils";
 import PokemonCard from "./PokemonCard";
 
+const url = "https://pokeapi.co/api/v2/pokemon?offset=0&limit=151"
+function Pokemons({ onSelectPokemon, url}) {
 
-function Pokemons({ onSelectPokemon}) {
-
-    const [availablePokemons, setAvailablePokemons] = useState({results:[]})
+    const [pokemon, setPokemon] = useState(null)
 
     useEffect(() => {
-        fetchToState("https://pokeapi.co/api/v2/pokemon?offset=0&limit=151", setAvailablePokemons)
+        fetchToState(url, setPokemon)
     }, []);
 
-    return <div>
-        <h2>Choose a starter Pokemon!</h2>
-
-        <div className="pokemon-grid">
-            {availablePokemons.results.map(pokemon =>
+    return <>{pokemon && (<div className="pokemon-grid">
             <PokemonCard
-                key={pokemon.url}
+                key={pokemon.name}
                 pokemon={pokemon}
                 onSelect={onSelectPokemon} 
                 />
-        )}
-        </div>
-    </div>
+        </div>)}</>
 }
 
 export default Pokemons;

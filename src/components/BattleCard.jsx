@@ -1,9 +1,12 @@
-function BattleCard({pokemonStats, pokemonImage, pokemonName}){
+function BattleCard({pokemonStats, pokemon, enemy}){
+    const pokemonImage = enemy ? pokemon.sprites.front_default : pokemon.sprites.back_default;
     return <>
     <div>
         <img src={pokemonImage}></img>
-        <h2>{pokemonName}</h2>
-        <h2>HP: {pokemonStats.currentHp}</h2>
+        <h2>{pokemon.name}</h2>
+        <h2>Level: {pokemon.level}</h2>
+        <div>HP: {pokemonStats.currentHp}/{pokemonStats.hp}</div>
+        <progress max={pokemonStats.hp} value={pokemonStats.currentHp}></progress>
     </div>
     </>
 }

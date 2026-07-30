@@ -1,13 +1,7 @@
 import { useEffect, useState } from "react";
-import { doCombatStep } from "../utils/utils";
+import { doCombatStep, getBattleStats } from "../utils/utils";
 import BattleCard from "./BattleCard";
-function PokemonBattle({ownPokemonStats, enemyPokemonStats, ownPokemonImage, enemyPokemonImage}){
-
-    const [battle, setBattle] = useState({
-    own: ownPokemonStats,
-    enemy: enemyPokemonStats,
-    playerAttacking: true,
-    });
+function PokemonBattle({battle, setBattle, usedPokemon, endEncounter, selectNewPokemon, catchPokemon, ownedPokemons, enemyPokemon, ownPokemon, addBattleRewards}){
     useEffect(() => {
         const id = setInterval(() => {
             setBattle(prev => {
@@ -33,9 +27,21 @@ function PokemonBattle({ownPokemonStats, enemyPokemonStats, ownPokemonImage, ene
         return () => clearInterval(id);
     }, []);
 
-    return<>
-    <BattleCard pokemonStats={battle.enemy} pokemonImage={enemyPokemonImage} pokemonName={"Enemy"} />
-    <BattleCard pokemonStats={battle.own} pokemonImage={ownPokemonImage} pokemonName={"Me"} />
-    </>
+    return <>{(battle.enemy.currentHp > 0 && battle.own.currentHp > 0)
+    ? (<>
+    <BattleCard pokemonStats={battle.enemy} pokemon={enemyPokemon} enemy={true}/>
+    <BattleCard pokemonStats={battle.own} pokemon={ownPokemon} enemy={false} />
+    </>)
+    : (battle.enemy.currentHp === 0
+        ? (<>
+          <h2>Victory!</h2>
+          <button onClick={() => {addBattleRewards(ownPokemon); catchPokemon(enemyPokemon, enemyPokemon.level); endEncounter()}}>Capture</button>
+          <button onClick={() => {addBattleRewards(ownPokemon); endEncounter()}}>Release</button></>)
+        : (<>
+          <h2>You lose!</h2>
+          {usedPokemon.length !== ownedPokemons.length && (<button onClick={selectNewPokemon}>Select next pokemon</button>)}
+          <button onClick={() => endEncounter()}>Leave</button>
+        </>)
+    )}</>;    
 }
 export default PokemonBattle

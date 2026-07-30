@@ -1,4 +1,4 @@
-function PokemonDetailsCard({ pokemon }) {
+function PokemonDetailsCard({ pokemon, title, onShowDetails }) {
   function getStat(statName) {
     return pokemon.stats.find((statInfo) => statInfo.stat.name === statName)
       ?.base_stat;
@@ -12,7 +12,7 @@ function PokemonDetailsCard({ pokemon }) {
 
   return (
     <section className="selected-pokemon-section">
-      <h2>Selected Pokémon</h2>
+      <h2>{title}</h2>
 
       <div className="selected-pokemon-card">
         <img
@@ -42,6 +42,7 @@ function PokemonDetailsCard({ pokemon }) {
         <div className="pokemon-hp">
           <div className="pokemon-hp-header">
             <span>HP</span>
+
             <strong>
               {hp} / {hp}
             </strong>
@@ -68,6 +69,16 @@ function PokemonDetailsCard({ pokemon }) {
             <strong>{getStat("speed")}</strong>
           </p>
         </div>
+
+        {onShowDetails && (
+          <button
+            className="pokemon-details-button"
+            type="button"
+            onClick={onShowDetails}
+          >
+            Details
+          </button>
+        )}
       </div>
     </section>
   );

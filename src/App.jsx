@@ -5,54 +5,120 @@ import Locations from "./components/Locations";
 import PokemonEncounter from "./components/PokemonEncounter";
 import Pokemons from "./components/Pokemons";
 import PokemonDetailsCard from "./components/PokemonDetailsCard";
+import Pokedex from "./components/Pokedex";
+import PokemonModal from "./components/PokemonModal";
+import SelectStarterPokemon from "./components/SelectStarterPokemon"
 
-import { fetchToState } from "./utils/utils";
+import { calculateBattleRewards, fetchToState } from "./utils/utils";
 
 function App() {
   const [currentLocation, setLocation] = useState({});
   const [selectedPokemon, setSelectedPokemon] = useState(null);
+  const [ownedPokemons, setOwnedPokemons] = useState([]);
+
+  const [currentView, setCurrentView] = useState("locations");
+  const [pokedexPokemon, setPokedexPokemon] = useState(null);
+  const [isPokemonModalOpen, setIsPokemonModalOpen] = useState(false);
 
   function handleLocationSelect(location) {
     fetchToState(location.url, setLocation);
   }
 
-  function handlePokemonSelect(pokemon) {
-    fetchToState(pokemon.url, setSelectedPokemon);
+  function handlePokedexPokemonSelect(pokemonName) {
+    const pokemonUrl = `https://pokeapi.co/api/v2/pokemon/${pokemonName}`;
+
+    setIsPokemonModalOpen(false);
+    fetchToState(pokemonUrl, setPokedexPokemon);
+  }
+
+  function catchPokemon(pokemon, level){
+    setOwnedPokemons([...ownedPokemons, {...pokemon, level:level, experience:0}]);
+  }
+
+  function addBattleRewards(targetPokemon){
+    const updatedPokemon = calculateBattleRewards(targetPokemon);
+    setOwnedPokemons(ownedPokemons.map(pokemon => pokemon === targetPokemon ? updatedPokemon : pokemon));
   }
 
   return (
     <main>
       <h1 className="header">Gotta fetch 'Em All</h1>
+      <SelectStarterPokemon onSelectPokemon={(pokemon) => catchPokemon(pokemon, 5)}/>
 
-      {currentLocation.names && (
-        <h2>
-          Current location:{" "}
-          {
-            currentLocation.names.find(
-              (locationName) => locationName.language.name === "en",
-            )?.name
-          }
-        </h2>
-      )}
+      <nav className="main-navigation">
+        <button
+          type="button"
+          onClick={() => setCurrentView("locations")}
+        >
+          Locations
+        </button>
 
-      {currentLocation.pokemon_encounters ? (
-        <section>
-          <PokemonEncounter currentLocation={currentLocation} />
+        <button
+          type="button"
+          onClick={() => setCurrentView("pokedex")}
+        >
+          Pokédex
+        </button>
+      </nav>
 
-          <Pokemons onSelectPokemon={handlePokemonSelect} />
+      {currentView === "locations" && (
+        <>
+          {currentLocation.names && (
+            <h2>
+              Current location:{" "}
+              {
+                currentLocation.names.find(
+                  (locationName) => locationName.language.name === "en",
+                )?.name
+              }
+            </h2>
+          )}
 
-          {selectedPokemon && (
-            <PokemonDetailsCard
-              pokemon={selectedPokemon}
-              title="Selected Pokémon"
+          {currentLocation.pokemon_encounters ? (
+            <section>
+              <PokemonEncounter
+                ownedPokemons={ownedPokemons}
+                catchPokemon={catchPokemon}
+                currentLocation={currentLocation}
+                setLocation={setLocation}
+                addBattleRewards={addBattleRewards}
+              />
+
+              {selectedPokemon && (
+                <PokemonDetailsCard
+                  pokemon={selectedPokemon}
+                  title="Selected Pokémon"
+                />
+              )}
+            </section>
+          ) : (
+            <Locations
+              onSelectLocation={handleLocationSelect}
+              subLocations={currentLocation.areas}
             />
           )}
+        </>
+      )}
+
+      {currentView === "pokedex" && (
+        <section>
+          <Pokedex onSelectPokemon={handlePokedexPokemonSelect} />
+
+          {pokedexPokemon && (
+            <PokemonDetailsCard
+              pokemon={pokedexPokemon}
+              title="Pokédex Entry"
+              onShowDetails={() => setIsPokemonModalOpen(true)}
+            />
+          )}
+
+          {pokedexPokemon && isPokemonModalOpen && (
+            <PokemonModal
+              pokemon={pokedexPokemon}
+              onClose={() => setIsPokemonModalOpen(false)}
+              />
+          )}
         </section>
-      ) : (
-        <Locations
-          onSelectLocation={handleLocationSelect}
-          subLocations={currentLocation.areas}
-        />
       )}
     </main>
   );
