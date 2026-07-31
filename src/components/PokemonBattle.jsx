@@ -1,23 +1,24 @@
 import { useEffect, useState } from "react";
-import { doCombatStep, getBattleStats } from "../utils/utils";
+import { doCombatStep, getBattleStats, randomInRange } from "../utils/utils";
 import BattleCard from "./BattleCard";
 function PokemonBattle({battle, setBattle, usedPokemon, endEncounter, selectNewPokemon, catchPokemon, ownedPokemons, enemyPokemon, ownPokemon, addBattleRewards}){
     useEffect(() => {
         const id = setInterval(() => {
+            const attackStrength = randomInRange(217, 255)
             setBattle(prev => {
                 const next = prev.playerAttacking
                     ? {
                         ...prev,
-                        enemy: doCombatStep(prev.own, prev.enemy),
+                        enemy: doCombatStep(prev.own, prev.enemy, attackStrength),
                         playerAttacking: false,
                     }
                     : {
                         ...prev,
-                        own: doCombatStep(prev.enemy, prev.own),
+                        own: doCombatStep(prev.enemy, prev.own, attackStrength),
                         playerAttacking: true,
                     };
 
-                if (next.own.currentHp <= 0 || next.enemy.currentHp <= 0) {
+                if (next.own.currentHp === 0 || next.enemy.currentHp === 0) {
                     clearInterval(id);
                 }
                 return next;

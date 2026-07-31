@@ -88,12 +88,15 @@ function PokemonEncounter({
               addBattleRewards={addBattleRewards}
             />
           ) : (
+            <>
+            <h2>Encountered a {encounter.name}!</h2>
             <UsersPokemon
               ownedPokemons={ownedPokemons}
               setSelectedPokemon={setSelectedPokemon}
               setUsedPokemon={setUsedPokemon}
               usedPokemon={usedPokemon}
             />
+            </>
           )}
         </>
       ) : null}

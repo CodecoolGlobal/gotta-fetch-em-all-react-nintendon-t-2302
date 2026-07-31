@@ -36,9 +36,9 @@ export function getRandomEncounter(location, version){
     return possibleEncounters[randomIndex]
 }
 
-export function doCombatStep(attacker, defender){
-    const attackStrength = randomInRange(217, 255)
-    const damage = Math.floor(((((2/5+2)*attacker.attack*60/defender.defense)/50)+2)*attackStrength/255);
+export function doCombatStep(attacker, defender, attackStrength){
+    const rawDamage = ((((2/5+2)*attacker.attack*60/defender.defense)/50)+2)*attackStrength/255
+    const damage = Math.max(1, Math.floor(rawDamage));
     return {...defender, currentHp: Math.max(0, defender.currentHp - damage)}
 }
 

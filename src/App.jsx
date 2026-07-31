@@ -98,7 +98,7 @@ function App() {
           ) : (
             <Locations
               onSelectLocation={handleLocationSelect}
-              subLocations={currentLocation.areas}
+              currentLocation={currentLocation}
             />
           )}
         </>
