@@ -13,7 +13,6 @@ import { calculateBattleRewards, fetchToState } from "./utils/utils";
 
 function App() {
   const [currentLocation, setLocation] = useState({});
-  const [selectedPokemon, setSelectedPokemon] = useState(null);
   const [ownedPokemons, setOwnedPokemons] = useState([]);
 
   const [currentView, setCurrentView] = useState(null);
@@ -93,13 +92,6 @@ function App() {
                 setLocation={setLocation}
                 addBattleRewards={addBattleRewards}
               />
-
-              {selectedPokemon && (
-                <PokemonDetailsCard
-                  pokemon={selectedPokemon}
-                  title="Selected Pokémon"
-                />
-              )}
             </section>
           ) : (
             <Locations
