@@ -14,16 +14,18 @@ function UsersPokemon({
     <>
       <h2>Choose your Pokémon</h2>
 
-      {availablePokemon.map((pokemon) => (
-        <PokemonCard
-          key={`${pokemon.id}-${pokemon.level}`}
-          pokemon={pokemon}
-          onSelect={() => {
-            setSelectedPokemon(pokemon);
-            setUsedPokemon([...usedPokemon, pokemon]);
-          }}
-        />
-      ))}
+       <div className="team-grid">
+        {availablePokemon.map((pokemon) => (
+          <PokemonCard
+            key={`${pokemon.id}-${pokemon.level}`}
+            pokemon={pokemon}
+            onSelect={() => {
+              setSelectedPokemon(pokemon);
+              setUsedPokemon([...usedPokemon, pokemon]);
+            }}
+          />
+        ))}
+      </div>
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { doCombatStep, getBattleStats, randomInRange } from "../utils/utils";
 import BattleCard from "./BattleCard";
-function PokemonBattle({battle, setBattle, usedPokemon, endEncounter, selectNewPokemon, catchPokemon, ownedPokemons, enemyPokemon, ownPokemon, addBattleRewards}){
+function PokemonBattle({battle, setBattle, usedPokemon, ownedPokemons, enemyPokemon, ownPokemon}){
     useEffect(() => {
         const id = setInterval(() => {
             const attackStrength = randomInRange(217, 255)
@@ -20,6 +20,9 @@ function PokemonBattle({battle, setBattle, usedPokemon, endEncounter, selectNewP
 
                 if (next.own.currentHp === 0 || next.enemy.currentHp === 0) {
                     clearInterval(id);
+                    if (next.own.currentHp) setBattle({...battle, state:"Win"})
+                    else if (ownedPokemons.length === usedPokemon.length) setBattle({...battle, state:"Lose"})
+                    else setBattle({...battle, own: next.own, enemy:next.enemy, state:"Found"})
                 }
                 return next;
             });
@@ -28,21 +31,9 @@ function PokemonBattle({battle, setBattle, usedPokemon, endEncounter, selectNewP
         return () => clearInterval(id);
     }, []);
 
-    return <>{(battle.enemy.currentHp > 0 && battle.own.currentHp > 0)
-    ? (<>
-    <BattleCard pokemonStats={battle.enemy} pokemon={enemyPokemon} enemy={true}/>
+    return <section className="battle-arena">
     <BattleCard pokemonStats={battle.own} pokemon={ownPokemon} enemy={false} />
-    </>)
-    : (battle.enemy.currentHp === 0
-        ? (<>
-          <h2>Victory!</h2>
-          <button onClick={() => {addBattleRewards(ownPokemon); catchPokemon(enemyPokemon, enemyPokemon.level); endEncounter()}}>Capture</button>
-          <button onClick={() => {addBattleRewards(ownPokemon); endEncounter()}}>Release</button></>)
-        : (<>
-          <h2>You lose!</h2>
-          {usedPokemon.length !== ownedPokemons.length && (<button onClick={selectNewPokemon}>Select next pokemon</button>)}
-          <button onClick={() => endEncounter()}>Leave</button>
-        </>)
-    )}</>;    
+    <BattleCard pokemonStats={battle.enemy} pokemon={enemyPokemon} enemy={true}/>
+    </section>
 }
 export default PokemonBattle

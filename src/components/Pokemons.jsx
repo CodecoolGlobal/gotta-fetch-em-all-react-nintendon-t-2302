@@ -11,13 +11,12 @@ function Pokemons({ onSelectPokemon, url}) {
         fetchToState(url, setPokemon)
     }, []);
 
-    return <>{pokemon && (<div className="pokemon-grid">
+    return <>{pokemon && (
             <PokemonCard
                 key={pokemon.name}
                 pokemon={pokemon}
                 onSelect={onSelectPokemon} 
-                />
-        </div>)}</>
+                />)}</>
 }
 
 export default Pokemons;

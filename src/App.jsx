@@ -16,7 +16,7 @@ function App() {
   const [selectedPokemon, setSelectedPokemon] = useState(null);
   const [ownedPokemons, setOwnedPokemons] = useState([]);
 
-  const [currentView, setCurrentView] = useState("locations");
+  const [currentView, setCurrentView] = useState(null);
   const [pokedexPokemon, setPokedexPokemon] = useState(null);
   const [isPokemonModalOpen, setIsPokemonModalOpen] = useState(false);
 
@@ -55,12 +55,13 @@ function App() {
           Catch, battle, and explore the Kanto region.
         </p>
       </header>
-      {ownedPokemons.length === 0 && (
+      {ownedPokemons.length === 0
+      ? (
         <SelectStarterPokemon
           onSelectPokemon={(pokemon) => catchPokemon(pokemon, 5)}
         />
-      )}
-      <nav className="main-navigation">
+      )
+      :(<nav className="main-navigation">
         <button type="button" onClick={() => setCurrentView("locations")}>
           Locations
         </button>
@@ -69,7 +70,7 @@ function App() {
           Pokédex
         </button>
       </nav>
-
+      )}
       {currentView === "locations" && (
         <>
           {currentLocation.names && (

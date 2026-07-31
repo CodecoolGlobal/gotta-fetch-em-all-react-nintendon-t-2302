@@ -28,12 +28,14 @@ function PokemonEncounter({
         ...battle,
         own: getBattleStats(selectedPokemon),
         playerAttacking: true,
+        state:"Ongoing"
       });
     }
   }, [selectedPokemon]);
 
   useEffect(() => {
-    if (encounter) setBattle({ enemy: getBattleStats(encounter) });
+    console.log("new enemy")
+    if (encounter) setBattle({ enemy: getBattleStats(encounter), state:"Found"});
   }, [encounter]);
 
   function endEncounter() {
@@ -70,25 +72,19 @@ function PokemonEncounter({
       </section>
     );
   }
-  return (
-    <>
-      {encounter ? (
-        <>
-          {battle && battle.enemy && battle.own ? (
-            <PokemonBattle
+  if (!encounter || !battle) return <></>
+  switch (battle.state){
+    case "Ongoing":
+      return <PokemonBattle
               ownedPokemons={ownedPokemons}
-              selectNewPokemon={selectNewPokemon}
-              catchPokemon={catchPokemon}
-              endEncounter={endEncounter}
               usedPokemon={usedPokemon}
               battle={battle}
               setBattle={setBattle}
               ownPokemon={selectedPokemon}
               enemyPokemon={encounter}
-              addBattleRewards={addBattleRewards}
             />
-          ) : (
-            <>
+    case "Found":
+      return <>
               <h2>Encountered a {encounter.name}!</h2>
               <UsersPokemon
                 ownedPokemons={ownedPokemons}
@@ -97,11 +93,21 @@ function PokemonEncounter({
                 usedPokemon={usedPokemon}
               />
             </>
-          )}
+    case "Win":
+      return <>
+          <h2>Victory!</h2>
+          <button onClick={() => {addBattleRewards(selectedPokemon); catchPokemon(encounter, encounter.level); endEncounter()}}>Capture</button>
+          <button onClick={() => {addBattleRewards(selectedPokemon); endEncounter()}}>Release</button>
+          </>
+    case "Lose":
+      return <>
+          <h2>You lose!</h2>
+          {usedPokemon.length !== ownedPokemons.length && (<button onClick={selectNewPokemon}>Select next pokemon</button>)}
+          <button onClick={() => endEncounter()}>Leave</button>
         </>
-      ) : null}
-    </>
-  );
+    default:
+      return <></>
+  }
 }
 
 export default PokemonEncounter;
