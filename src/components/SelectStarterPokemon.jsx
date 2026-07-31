@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-import { fetchToState } from "../utils/utils";
 import Pokemons from "./Pokemons";
 
 function SelectStarterPokemon({ onSelectPokemon }) {
