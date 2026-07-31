@@ -20,9 +20,9 @@ function PokemonBattle({battle, setBattle, usedPokemon, ownedPokemons, enemyPoke
 
                 if (next.own.currentHp === 0 || next.enemy.currentHp === 0) {
                     clearInterval(id);
-                    if (next.own.currentHp) setBattle({...battle, state:"Win"})
-                    else if (ownedPokemons.length === usedPokemon.length) setBattle({...battle, state:"Lose"})
-                    else setBattle({...battle, own: next.own, enemy:next.enemy, state:"Lose"})
+                    if (next.own.currentHp) setBattle({...next, state:"Win"})
+                    else if (ownedPokemons.length === usedPokemon.length) setBattle({...next, state:"Lose"})
+                    else setBattle({...next, own: next.own, enemy:next.enemy, state:"Lose"})
                 }
                 return next;
             });
