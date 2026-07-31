@@ -47,7 +47,7 @@ function PokemonEncounter({
 
   function selectNewPokemon() {
     setSelectedPokemon(null);
-    setBattle({ enemy: battle.enemy });
+    setBattle({...battle, enemy: battle.enemy, state:"Found" });
   }
 
   useEffect(() => {

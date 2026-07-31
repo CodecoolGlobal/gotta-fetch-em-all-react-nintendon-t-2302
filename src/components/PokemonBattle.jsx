@@ -22,7 +22,7 @@ function PokemonBattle({battle, setBattle, usedPokemon, ownedPokemons, enemyPoke
                     clearInterval(id);
                     if (next.own.currentHp) setBattle({...battle, state:"Win"})
                     else if (ownedPokemons.length === usedPokemon.length) setBattle({...battle, state:"Lose"})
-                    else setBattle({...battle, own: next.own, enemy:next.enemy, state:"Found"})
+                    else setBattle({...battle, own: next.own, enemy:next.enemy, state:"Lose"})
                 }
                 return next;
             });
