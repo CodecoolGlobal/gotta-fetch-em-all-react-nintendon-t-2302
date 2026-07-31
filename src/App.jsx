@@ -3,7 +3,6 @@ import "./App.css";
 
 import Locations from "./components/Locations";
 import PokemonEncounter from "./components/PokemonEncounter";
-import Pokemons from "./components/Pokemons";
 import PokemonDetailsCard from "./components/PokemonDetailsCard";
 import Pokedex from "./components/Pokedex";
 import PokemonModal from "./components/PokemonModal";
