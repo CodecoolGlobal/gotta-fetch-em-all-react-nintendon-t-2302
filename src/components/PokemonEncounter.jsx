@@ -34,7 +34,6 @@ function PokemonEncounter({
   }, [selectedPokemon]);
 
   useEffect(() => {
-    console.log("new enemy")
     if (encounter) setBattle({ enemy: getBattleStats(encounter), state:"Found"});
   }, [encounter]);
 
