@@ -13,6 +13,8 @@ function PokemonModal({ pokemon, onClose }) {
       try {
         setIsLoading(true);
         setErrorMessage("");
+        setEvolutionChain([]);
+        setSpeciesData(null)
 
         const speciesResponse = await fetch(pokemon.species.url);
 
