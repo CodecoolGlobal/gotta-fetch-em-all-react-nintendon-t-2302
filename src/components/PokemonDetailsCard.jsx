@@ -1,3 +1,5 @@
+import "./PokemonDetailsCard.css";
+
 function PokemonDetailsCard({ pokemon, title, onShowDetails }) {
   function getStat(statName) {
     return pokemon.stats.find((statInfo) => statInfo.stat.name === statName)

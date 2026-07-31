@@ -1,0 +1,208 @@
+.selected-pokemon-section {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.selected-pokemon-section h2 {
+  margin: 0 0 1rem;
+  color: #f8fbff;
+}
+
+.selected-pokemon-card {
+  width: min(320px, 100%);
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 2px solid rgba(255, 203, 5, 0.45);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff 0%, #eef4ff 100%);
+  box-shadow: 0 18px 40px rgba(5, 16, 38, 0.2);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.selected-pokemon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 44px rgba(5, 16, 38, 0.24);
+}
+
+.selected-pokemon-image {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.2));
+}
+
+.pokemon-number {
+  margin: 0.5rem 0 0;
+  color: #5f6b7f;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.selected-pokemon-name {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 1.75rem;
+  color: #1f2b3d;
+  text-transform: capitalize;
+}
+
+.pokemon-types {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pokemon-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.pokemon-type-normal {
+  background-color: #a8a878;
+}
+.pokemon-type-fire {
+  background-color: #f08030;
+}
+.pokemon-type-water {
+  background-color: #6890f0;
+}
+.pokemon-type-electric {
+  background-color: #f8d030;
+  color: #222;
+}
+.pokemon-type-grass {
+  background-color: #78c850;
+}
+.pokemon-type-ice {
+  background-color: #98d8d8;
+  color: #222;
+}
+.pokemon-type-fighting {
+  background-color: #c03028;
+}
+.pokemon-type-poison {
+  background-color: #a040a0;
+}
+.pokemon-type-ground {
+  background-color: #e0c068;
+  color: #222;
+}
+.pokemon-type-flying {
+  background-color: #a890f0;
+}
+.pokemon-type-psychic {
+  background-color: #f85888;
+}
+.pokemon-type-bug {
+  background-color: #a8b820;
+}
+.pokemon-type-rock {
+  background-color: #b8a038;
+}
+.pokemon-type-ghost {
+  background-color: #705898;
+}
+.pokemon-type-dragon {
+  background-color: #7038f8;
+}
+.pokemon-type-dark {
+  background-color: #705848;
+}
+.pokemon-type-steel {
+  background-color: #b8b8d0;
+  color: #222;
+}
+.pokemon-type-fairy {
+  background-color: #ee99ac;
+}
+
+.pokemon-hp {
+  margin-bottom: 1rem;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: rgba(42, 117, 187, 0.08);
+}
+
+.pokemon-hp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  color: #48617b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.pokemon-hp-bar {
+  width: 100%;
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dce4f0;
+}
+
+.pokemon-hp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to right, #2ecc71, #27ae60);
+  transition: width 0.3s ease;
+}
+
+.pokemon-stats {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.pokemon-stats p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(18, 48, 74, 0.05);
+  color: #243343;
+}
+
+.pokemon-stats span {
+  font-weight: 600;
+}
+
+.pokemon-stats strong {
+  color: #2a75bb;
+}
+
+.pokemon-details-button {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef5350, #d32f2f);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(211, 47, 47, 0.24);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pokemon-details-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(211, 47, 47, 0.32);
+}

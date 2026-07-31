@@ -48,8 +48,13 @@ function App() {
   }
 
   return (
-    <main>
-      <h1 className="header">Gotta fetch 'Em All</h1>
+    <main className="app-shell">
+      <header className="app-header">
+        <h1 className="app-title">Gotta fetch 'Em All</h1>
+        <p className="app-subtitle">
+          Catch, battle, and explore the Kanto region.
+        </p>
+      </header>
       {ownedPokemons.length === 0 && (
         <SelectStarterPokemon
           onSelectPokemon={(pokemon) => catchPokemon(pokemon, 5)}

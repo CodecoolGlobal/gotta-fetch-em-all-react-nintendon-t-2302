@@ -1,0 +1,22 @@
+.location-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff, #ebf3ff);
+  color: #12304a;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(5, 16, 38, 0.12);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.location-card:hover {
+  transform: translateY(-3px);
+  border-color: #ffcb05;
+  box-shadow: 0 14px 24px rgba(5, 16, 38, 0.18);
+}

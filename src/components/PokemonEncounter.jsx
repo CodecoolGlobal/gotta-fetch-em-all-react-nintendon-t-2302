@@ -62,7 +62,7 @@ function PokemonEncounter({
 
   if (hasNoEncounter) {
     return (
-      <section>
+      <section className="encounter-state">
         <p>This location doesn't seem to have any pokémon</p>
         <button type="button" onClick={endEncounter}>
           Return to Locations
@@ -89,13 +89,13 @@ function PokemonEncounter({
             />
           ) : (
             <>
-            <h2>Encountered a {encounter.name}!</h2>
-            <UsersPokemon
-              ownedPokemons={ownedPokemons}
-              setSelectedPokemon={setSelectedPokemon}
-              setUsedPokemon={setUsedPokemon}
-              usedPokemon={usedPokemon}
-            />
+              <h2>Encountered a {encounter.name}!</h2>
+              <UsersPokemon
+                ownedPokemons={ownedPokemons}
+                setSelectedPokemon={setSelectedPokemon}
+                setUsedPokemon={setUsedPokemon}
+                usedPokemon={usedPokemon}
+              />
             </>
           )}
         </>

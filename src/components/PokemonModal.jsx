@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./PokemonModal.css";
 
 function PokemonModal({ pokemon, onClose }) {
   const [speciesData, setSpeciesData] = useState(null);
@@ -22,18 +23,16 @@ function PokemonModal({ pokemon, onClose }) {
         const species = await speciesResponse.json();
         setSpeciesData(species);
 
-        const evolutionResponse = await fetch(
-          species.evolution_chain.url,
-        );
+        const evolutionResponse = await fetch(species.evolution_chain.url);
 
         if (!evolutionResponse.ok) {
           throw new Error("Failed to load evolution data.");
         }
 
         const evolution = await evolutionResponse.json();
-        const formattedEvolutionChain = createEvolutionChain(evolution)
+        const formattedEvolutionChain = createEvolutionChain(evolution);
 
-        setEvolutionChain(formattedEvolutionChain)
+        setEvolutionChain(formattedEvolutionChain);
 
         setEvolutionData(evolution);
       } catch (error) {
@@ -63,10 +62,7 @@ function PokemonModal({ pokemon, onClose }) {
   function formatName(name) {
     return name
       .split("-")
-      .map(
-        (word) =>
-          word.charAt(0).toUpperCase() + word.slice(1),
-      )
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ");
   }
 
@@ -75,10 +71,9 @@ function PokemonModal({ pokemon, onClose }) {
   }
 
   function getEnglishDescription() {
-    const englishDescription =
-      speciesData.flavor_text_entries.find(
-        (entry) => entry.language.name === "en",
-      );
+    const englishDescription = speciesData.flavor_text_entries.find(
+      (entry) => entry.language.name === "en",
+    );
 
     return englishDescription
       ? englishDescription.flavor_text
@@ -110,47 +105,39 @@ function PokemonModal({ pokemon, onClose }) {
   }
 
   function createEvolutionChain(evolutionData) {
-    const evolutionPokemon = []
+    const evolutionPokemon = [];
     function collectPokemon(evolutionStage) {
-        const pokemonUrlParts = evolutionStage.species.url
+      const pokemonUrlParts = evolutionStage.species.url
         .split("/")
-        .filter(Boolean)
-        const pokemonId = pokemonUrlParts[pokemonUrlParts.length-1]
-        evolutionPokemon.push({
-            id: pokemonId,
-            name: evolutionStage.species.name,
-            image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemonId}.png`,
-        })
+        .filter(Boolean);
+      const pokemonId = pokemonUrlParts[pokemonUrlParts.length - 1];
+      evolutionPokemon.push({
+        id: pokemonId,
+        name: evolutionStage.species.name,
+        image: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemonId}.png`,
+      });
 
-        evolutionStage.evolves_to.forEach((nextEvolutionStage) => {
-            collectPokemon(nextEvolutionStage)
-        })
+      evolutionStage.evolves_to.forEach((nextEvolutionStage) => {
+        collectPokemon(nextEvolutionStage);
+      });
     }
-    collectPokemon(evolutionData.chain)
-    return evolutionPokemon
+    collectPokemon(evolutionData.chain);
+    return evolutionPokemon;
   }
 
   const officialArtwork =
     pokemon.sprites.other["official-artwork"].front_default;
 
-  const shinyArtwork =
-    pokemon.sprites.other["official-artwork"].front_shiny;
+  const shinyArtwork = pokemon.sprites.other["official-artwork"].front_shiny;
 
   const evolutionNames = evolutionData
     ? getEvolutionNames(evolutionData.chain)
     : [];
 
   return (
-    <div
-      className="pokemon-modal-backdrop"
-      onClick={handleBackdropClick}
-    >
+    <div className="pokemon-modal-backdrop" onClick={handleBackdropClick}>
       <article className="pokemon-modal">
-        <button
-          className="pokemon-modal-close"
-          type="button"
-          onClick={onClose}
-        >
+        <button className="pokemon-modal-close" type="button" onClick={onClose}>
           ×
         </button>
 
@@ -170,20 +157,14 @@ function PokemonModal({ pokemon, onClose }) {
               <div>
                 <h3>Normal</h3>
 
-                <img
-                  src={officialArtwork}
-                  alt={pokemon.name}
-                />
+                <img src={officialArtwork} alt={pokemon.name} />
               </div>
 
               {shinyArtwork && (
                 <div>
                   <h3>Shiny</h3>
 
-                  <img
-                    src={shinyArtwork}
-                    alt={`Shiny ${pokemon.name}`}
-                  />
+                  <img src={shinyArtwork} alt={`Shiny ${pokemon.name}`} />
                 </div>
               )}
             </section>
@@ -217,13 +198,11 @@ function PokemonModal({ pokemon, onClose }) {
               </p>
 
               <p>
-                <strong>Base experience:</strong>{" "}
-                {pokemon.base_experience}
+                <strong>Base experience:</strong> {pokemon.base_experience}
               </p>
 
               <p>
-                <strong>Capture rate:</strong>{" "}
-                {speciesData.capture_rate}
+                <strong>Capture rate:</strong> {speciesData.capture_rate}
               </p>
 
               <p>
@@ -246,9 +225,7 @@ function PokemonModal({ pokemon, onClose }) {
                 {pokemon.abilities.map((abilityInfo) => (
                   <li key={abilityInfo.ability.name}>
                     {formatName(abilityInfo.ability.name)}
-                    {abilityInfo.is_hidden
-                      ? " — Hidden ability"
-                      : ""}
+                    {abilityInfo.is_hidden ? " — Hidden ability" : ""}
                   </li>
                 ))}
               </ul>
@@ -260,8 +237,7 @@ function PokemonModal({ pokemon, onClose }) {
               <ul>
                 {pokemon.stats.map((statInfo) => (
                   <li key={statInfo.stat.name}>
-                    {formatName(statInfo.stat.name)}:{" "}
-                    {statInfo.base_stat}
+                    {formatName(statInfo.stat.name)}: {statInfo.base_stat}
                   </li>
                 ))}
               </ul>
@@ -272,26 +248,27 @@ function PokemonModal({ pokemon, onClose }) {
 
               <div className="pokemon-evolution-chain">
                 {evolutionChain.map((evolutionPokemon, index) => (
-                    <div
+                  <div
                     className="pokemon-evolution-stage-wrapper"
-                    key={evolutionPokemon.id}>
-                        <div className="pokemon-evolution-stage">
-                            <img 
-                            src={evolutionPokemon.image} 
-                            alt={evolutionPokemon.name} 
-                            />
+                    key={evolutionPokemon.id}
+                  >
+                    <div className="pokemon-evolution-stage">
+                      <img
+                        src={evolutionPokemon.image}
+                        alt={evolutionPokemon.name}
+                      />
 
-                            <span className="pokemon-evolution-number">
-                                No. {String(evolutionPokemon.id).padStart(3, "0")}
-                            </span>
+                      <span className="pokemon-evolution-number">
+                        No. {String(evolutionPokemon.id).padStart(3, "0")}
+                      </span>
 
-                            <strong>{evolutionPokemon.name}</strong>
-                        </div>
-
-                        {index < evolutionChain.length - 1 && (
-                            <span className="pokemon-evolution-arrow">→</span>
-                        )}
+                      <strong>{evolutionPokemon.name}</strong>
                     </div>
+
+                    {index < evolutionChain.length - 1 && (
+                      <span className="pokemon-evolution-arrow">→</span>
+                    )}
+                  </div>
                 ))}
               </div>
             </section>

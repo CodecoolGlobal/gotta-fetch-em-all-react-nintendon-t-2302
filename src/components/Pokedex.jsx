@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./Pokedex.css";
 
 const POKEDEX_URL = "https://pokeapi.co/api/v2/pokedex/2";
 
@@ -50,7 +51,7 @@ function Pokedex({ onSelectPokemon }) {
 
   return (
     <section className="pokedex">
-      <h2>Kanto Pokédex</h2>
+      <h2 className="pokedex-title">Kanto Pokédex</h2>
 
       <div className="pokedex-list">
         {pokedexEntries.map((entry) => (
