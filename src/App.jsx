@@ -7,7 +7,7 @@ import Pokemons from "./components/Pokemons";
 import PokemonDetailsCard from "./components/PokemonDetailsCard";
 import Pokedex from "./components/Pokedex";
 import PokemonModal from "./components/PokemonModal";
-import SelectStarterPokemon from "./components/SelectStarterPokemon"
+import SelectStarterPokemon from "./components/SelectStarterPokemon";
 
 import { calculateBattleRewards, fetchToState } from "./utils/utils";
 
@@ -31,32 +31,36 @@ function App() {
     fetchToState(pokemonUrl, setPokedexPokemon);
   }
 
-  function catchPokemon(pokemon, level){
-    setOwnedPokemons([...ownedPokemons, {...pokemon, level:level, experience:0}]);
+  function catchPokemon(pokemon, level) {
+    setOwnedPokemons([
+      ...ownedPokemons,
+      { ...pokemon, level: level, experience: 0 },
+    ]);
   }
 
-  function addBattleRewards(targetPokemon){
+  function addBattleRewards(targetPokemon) {
     const updatedPokemon = calculateBattleRewards(targetPokemon);
-    setOwnedPokemons(ownedPokemons.map(pokemon => pokemon === targetPokemon ? updatedPokemon : pokemon));
+    setOwnedPokemons(
+      ownedPokemons.map((pokemon) =>
+        pokemon === targetPokemon ? updatedPokemon : pokemon,
+      ),
+    );
   }
 
   return (
     <main>
       <h1 className="header">Gotta fetch 'Em All</h1>
-      <SelectStarterPokemon onSelectPokemon={(pokemon) => catchPokemon(pokemon, 5)}/>
-
+      {ownedPokemons.length === 0 && (
+        <SelectStarterPokemon
+          onSelectPokemon={(pokemon) => catchPokemon(pokemon, 5)}
+        />
+      )}
       <nav className="main-navigation">
-        <button
-          type="button"
-          onClick={() => setCurrentView("locations")}
-        >
+        <button type="button" onClick={() => setCurrentView("locations")}>
           Locations
         </button>
 
-        <button
-          type="button"
-          onClick={() => setCurrentView("pokedex")}
-        >
+        <button type="button" onClick={() => setCurrentView("pokedex")}>
           Pokédex
         </button>
       </nav>
@@ -116,7 +120,7 @@ function App() {
             <PokemonModal
               pokemon={pokedexPokemon}
               onClose={() => setIsPokemonModalOpen(false)}
-              />
+            />
           )}
         </section>
       )}
