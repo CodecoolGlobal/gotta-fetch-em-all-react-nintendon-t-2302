@@ -1,5 +1,4 @@
 :root {
-  color-scheme: dark;
   font-family:
     Inter,
     system-ui,
@@ -9,7 +8,6 @@
     sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #f8fbff;
   background: linear-gradient(135deg, #07111f 0%, #183a5b 45%, #1c4f7a 100%);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
