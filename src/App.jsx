@@ -30,21 +30,17 @@ function App() {
     fetchToState(pokemonUrl, setPokedexPokemon);
   }
 
-  function catchPokemon(pokemon, level) {
-    setOwnedPokemons([
-      ...ownedPokemons,
-      { ...pokemon, level: level, experience: 0 },
-    ]);
-  }
-
   function addBattleRewards(targetPokemon) {
     const updatedPokemon = calculateBattleRewards(targetPokemon);
-    setOwnedPokemons(
-      ownedPokemons.map((pokemon) =>
-        pokemon === targetPokemon ? updatedPokemon : pokemon,
-      ),
-    );
+    setOwnedPokemons((currentTeam) => currentTeam.map(pokemon => pokemon === targetPokemon ? updatedPokemon : pokemon));
   }
+
+  function catchPokemon(pokemon, level) {
+  setOwnedPokemons((currentTeam) => [
+    ...currentTeam,
+    { ...pokemon, level, experience: 0 },
+  ]);
+}
 
   return (
     <main className="app-shell">
